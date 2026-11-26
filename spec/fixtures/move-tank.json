@@ -1,0 +1,67 @@
+[
+  {
+    "name": "reorder within a shelf (move first to end)",
+    "tanks": [
+      { "id": "a", "shelfId": "s1", "order": 0, "name": "A" },
+      { "id": "b", "shelfId": "s1", "order": 1, "name": "B" },
+      { "id": "c", "shelfId": "s1", "order": 2, "name": "C" }
+    ],
+    "move": { "tankId": "a", "toShelfId": "s1", "toIndex": 2 },
+    "expected": [
+      { "id": "b", "shelfId": "s1", "order": 0 },
+      { "id": "c", "shelfId": "s1", "order": 1 },
+      { "id": "a", "shelfId": "s1", "order": 2 }
+    ]
+  },
+  {
+    "name": "dropping in place changes nothing",
+    "tanks": [
+      { "id": "a", "shelfId": "s1", "order": 0, "name": "A" },
+      { "id": "b", "shelfId": "s1", "order": 1, "name": "B" }
+    ],
+    "move": { "tankId": "b", "toShelfId": "s1", "toIndex": 1 },
+    "expected": []
+  },
+  {
+    "name": "move to another shelf renumbers both",
+    "tanks": [
+      { "id": "a", "shelfId": "s1", "order": 0, "name": "A" },
+      { "id": "b", "shelfId": "s1", "order": 1, "name": "B" },
+      { "id": "c", "shelfId": "s1", "order": 2, "name": "C" },
+      { "id": "x", "shelfId": "s2", "order": 0, "name": "X" }
+    ],
+    "move": { "tankId": "a", "toShelfId": "s2", "toIndex": 0 },
+    "expected": [
+      { "id": "a", "shelfId": "s2", "order": 0 },
+      { "id": "x", "shelfId": "s2", "order": 1 },
+      { "id": "b", "shelfId": "s1", "order": 0 },
+      { "id": "c", "shelfId": "s1", "order": 1 }
+    ]
+  },
+  {
+    "name": "move to an empty shelf",
+    "tanks": [{ "id": "a", "shelfId": "s1", "order": 3, "name": "A" }],
+    "move": { "tankId": "a", "toShelfId": "s2", "toIndex": 5 },
+    "expected": [{ "id": "a", "shelfId": "s2", "order": 0 }]
+  },
+  {
+    "name": "gaps in order are closed",
+    "tanks": [
+      { "id": "a", "shelfId": "s1", "order": 0, "name": "A" },
+      { "id": "b", "shelfId": "s1", "order": 5, "name": "B" },
+      { "id": "c", "shelfId": "s1", "order": 9, "name": "C" }
+    ],
+    "move": { "tankId": "c", "toShelfId": "s1", "toIndex": 0 },
+    "expected": [
+      { "id": "c", "shelfId": "s1", "order": 0 },
+      { "id": "a", "shelfId": "s1", "order": 1 },
+      { "id": "b", "shelfId": "s1", "order": 2 }
+    ]
+  },
+  {
+    "name": "unknown tank does nothing",
+    "tanks": [{ "id": "a", "shelfId": "s1", "order": 0, "name": "A" }],
+    "move": { "tankId": "zzz", "toShelfId": "s1", "toIndex": 0 },
+    "expected": []
+  }
+]

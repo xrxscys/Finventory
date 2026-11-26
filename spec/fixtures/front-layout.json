@@ -1,0 +1,65 @@
+[
+  {
+    "name": "two shelves, one overflowing and one tank too tall",
+    "rack": {
+      "widthCm": 100,
+      "shelves": [
+        { "id": "bottom", "label": "Bottom", "clearanceCm": 40 },
+        { "id": "top", "label": "Top" }
+      ]
+    },
+    "tanks": [
+      { "id": "t1", "rackId": "r", "shelfId": "bottom", "order": 0, "name": "T1", "lengthCm": 60, "widthCm": 30, "heightCm": 36 },
+      { "id": "t2", "rackId": "r", "shelfId": "bottom", "order": 1, "name": "T2", "lengthCm": 60, "widthCm": 30, "heightCm": 45 },
+      { "id": "t3", "rackId": "r", "shelfId": "top", "order": 0, "name": "T3", "lengthCm": 40, "widthCm": 25, "heightCm": 25 }
+    ],
+    "expected": {
+      "widthCm": 120,
+      "heightCm": 84,
+      "shelves": [
+        { "shelfId": "bottom", "y": 36, "bandHeight": 45, "barY": 81, "totalLengthCm": 120,
+          "tanks": [
+            { "tankId": "t1", "x": 0, "y": 45, "w": 60, "h": 36, "tooTall": false, "overflowing": false },
+            { "tankId": "t2", "x": 60, "y": 36, "w": 60, "h": 45, "tooTall": true, "overflowing": true }
+          ] },
+        { "shelfId": "top", "y": 0, "bandHeight": 33, "barY": 33, "totalLengthCm": 40,
+          "tanks": [
+            { "tankId": "t3", "x": 0, "y": 8, "w": 40, "h": 25, "tooTall": false, "overflowing": false }
+          ] }
+      ],
+      "warnings": [
+        { "kind": "tank-too-tall", "shelfId": "bottom", "tankId": "t2", "excessCm": 5 },
+        { "kind": "shelf-overflow", "shelfId": "bottom", "excessCm": 20 }
+      ]
+    }
+  },
+  {
+    "name": "empty shelf uses the minimum band height",
+    "rack": { "widthCm": 80, "shelves": [{ "id": "s", "label": "Surface" }] },
+    "tanks": [],
+    "expected": {
+      "widthCm": 80,
+      "heightCm": 33,
+      "shelves": [{ "shelfId": "s", "y": 0, "bandHeight": 30, "barY": 30, "totalLengthCm": 0, "tanks": [] }],
+      "warnings": []
+    }
+  },
+  {
+    "name": "tanks are ordered by order, not array position",
+    "rack": { "widthCm": 200, "shelves": [{ "id": "s", "label": "Surface", "clearanceCm": 50 }] },
+    "tanks": [
+      { "id": "b", "rackId": "r", "shelfId": "s", "order": 1, "name": "B", "lengthCm": 30, "widthCm": 20, "heightCm": 20 },
+      { "id": "a", "rackId": "r", "shelfId": "s", "order": 0, "name": "A", "lengthCm": 50, "widthCm": 30, "heightCm": 30 }
+    ],
+    "expected": {
+      "widthCm": 200,
+      "heightCm": 53,
+      "shelves": [{ "shelfId": "s", "y": 0, "bandHeight": 50, "barY": 50, "totalLengthCm": 80,
+        "tanks": [
+          { "tankId": "a", "x": 0, "y": 20, "w": 50, "h": 30, "tooTall": false, "overflowing": false },
+          { "tankId": "b", "x": 50, "y": 30, "w": 30, "h": 20, "tooTall": false, "overflowing": false }
+        ] }],
+      "warnings": []
+    }
+  }
+]

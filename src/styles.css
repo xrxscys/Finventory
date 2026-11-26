@@ -27,6 +27,36 @@
   }
 }
 
+@layer components {
+  .btn {
+    @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-md border border-line bg-panel px-3 text-sm font-medium text-ink hover:bg-line/50 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply border-accent bg-accent text-panel hover:bg-accent/90;
+  }
+  .btn-danger {
+    @apply border-transparent bg-transparent text-red-600 hover:bg-red-600/10 dark:text-red-400;
+  }
+  .field {
+    @apply flex flex-col gap-1 text-sm;
+  }
+  .field > span {
+    @apply font-medium text-muted;
+  }
+  .input {
+    @apply min-h-10 w-full rounded-md border border-line bg-surface px-3 text-ink placeholder:text-muted/70 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30;
+  }
+  .input.ng-invalid.ng-touched {
+    @apply border-red-500;
+  }
+  .error-box {
+    @apply rounded-md border border-red-500/40 bg-red-500/10 px-3 py-2 text-sm text-red-700 dark:text-red-300;
+  }
+  .warn-box {
+    @apply rounded-md border border-warn/40 bg-warn/10 px-3 py-2 text-sm text-ink;
+  }
+}
+
 html,
 body {
   height: 100%;

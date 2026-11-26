@@ -1,0 +1,147 @@
+<section class="min-w-0 flex-1 overflow-auto p-4 pb-24 md:pb-4">
+  @if (rack(); as current) {
+    <!-- Toolbar -->
+    <div class="mb-4 flex flex-wrap items-center gap-2">
+      <label class="sr-only" for="rack-picker">Rack</label>
+      <select
+        id="rack-picker"
+        #picker
+        class="input w-auto min-w-40 font-medium"
+        [value]="current.id"
+        (change)="selectRack(picker.value)"
+      >
+        @for (r of store.sortedRacks(); track r.id) {
+          <option [value]="r.id" [selected]="r.id === current.id">{{ r.name }}</option>
+        }
+      </select>
+      <span class="text-sm text-muted">
+        {{ current.widthCm }} × {{ current.depthCm }} cm · {{ current.shelves.length }}
+        {{ current.shelves.length === 1 ? 'shelf' : 'shelves' }}
+      </span>
+      <div class="ml-auto flex flex-wrap gap-2">
+        <button type="button" class="btn" (click)="open({ kind: 'edit-rack' })">Edit rack</button>
+        <button type="button" class="btn" (click)="open({ kind: 'new-rack' })">+ Rack</button>
+        <button type="button" class="btn btn-primary" (click)="open({ kind: 'new-tank' })">+ Aquarium</button>
+      </div>
+    </div>
+
+    @if (warnings().length) {
+      <ul class="warn-box mb-4 list-inside list-disc space-y-1" aria-label="Warnings">
+        @for (w of warnings(); track $index) {
+          <li>{{ w }}</li>
+        }
+      </ul>
+    }
+
+    @if (error() && panel().kind === 'none') {
+      <p class="error-box mb-4" role="alert">{{ error() }}</p>
+    }
+
+    @if (layout(); as l) {
+      <app-rack-drawing
+        [layout]="l"
+        [tanks]="rackTanks()"
+        [counts]="store.fishCountByTank()"
+        [selectedTankId]="selectedTankId()"
+        (tankSelected)="open({ kind: 'tank', tankId: $event })"
+        (tankMoved)="moveTank($event)"
+      />
+    }
+
+    @if (rackTanks().length === 0) {
+      <app-empty-state title="No aquariums yet" message="Add the tanks that sit on this rack.">
+        <button type="button" class="btn btn-primary" (click)="open({ kind: 'new-tank' })">+ Aquarium</button>
+      </app-empty-state>
+    } @else {
+      <p class="mt-2 text-xs text-muted">Click a tank for details. Drag it to reorder or move it to another shelf.</p>
+    }
+  } @else {
+    <app-empty-state title="Add your first rack" message="Racks and tables hold your aquariums.">
+      <button type="button" class="btn btn-primary" (click)="open({ kind: 'new-rack' })">+ Rack or table</button>
+    </app-empty-state>
+  }
+</section>
+
+@switch (panel().kind) {
+  @case ('new-rack') {
+    <app-panel [heading]="panelHeading()" (closed)="closePanel()">
+      <app-rack-form
+        [suggestedName]="suggestedRackName()"
+        [busy]="busy()"
+        [error]="error()"
+        (saved)="saveRack($event)"
+        (cancelled)="closePanel()"
+      />
+    </app-panel>
+  }
+  @case ('edit-rack') {
+    <app-panel [heading]="panelHeading()" (closed)="closePanel()">
+      <app-rack-form
+        [rack]="rack()"
+        [busy]="busy()"
+        [error]="error()"
+        (saved)="saveRack($event)"
+        (cancelled)="closePanel()"
+        (removed)="deleteRack()"
+      />
+    </app-panel>
+  }
+  @case ('new-tank') {
+    @if (rack(); as current) {
+      <app-panel [heading]="panelHeading()" (closed)="closePanel()">
+        <app-tank-form
+          [rack]="current"
+          [defaultShelfId]="suggestedShelfId()"
+          [suggestedName]="suggestedTankName()"
+          [busy]="busy()"
+          [error]="error()"
+          (saved)="saveTank($event)"
+          (cancelled)="closePanel()"
+        />
+      </app-panel>
+    }
+  }
+  @case ('edit-tank') {
+    @if (rack(); as current) {
+      <app-panel [heading]="panelHeading()" (closed)="closePanel()">
+        <app-tank-form
+          [rack]="current"
+          [tank]="selectedTank()"
+          [busy]="busy()"
+          [error]="error()"
+          (saved)="saveTank($event)"
+          (cancelled)="open({ kind: 'tank', tankId: selectedTankId()! })"
+        />
+      </app-panel>
+    }
+  }
+  @case ('tank') {
+    @if (tankDetails(); as d) {
+      <app-panel [heading]="panelHeading()" (closed)="closePanel()">
+        <dl class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
+          <dt class="text-muted">Size</dt>
+          <dd>{{ d.dims }}</dd>
+          <dt class="text-muted">Volume</dt>
+          <dd>{{ d.volume }} · approx. {{ d.water }} water</dd>
+          <dt class="text-muted">Shelf</dt>
+          <dd>{{ d.shelf }}</dd>
+          <dt class="text-muted">Fish</dt>
+          <dd>{{ d.fish }}</dd>
+          @if (d.tank.notes) {
+            <dt class="text-muted">Notes</dt>
+            <dd class="whitespace-pre-line">{{ d.tank.notes }}</dd>
+          }
+        </dl>
+
+        @if (error()) {
+          <p class="error-box mt-4" role="alert">{{ error() }}</p>
+        }
+
+        <div class="mt-6 flex flex-wrap gap-2">
+          <button type="button" class="btn" (click)="open({ kind: 'edit-tank', tankId: d.tank.id })">Edit aquarium</button>
+          <button type="button" class="btn btn-danger ml-auto" [disabled]="busy()" (click)="deleteTank()">Delete</button>
+        </div>
+      </app-panel>
+    }
+  }
+}
