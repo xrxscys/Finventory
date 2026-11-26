@@ -1,0 +1,10 @@
+/* Vitest specs for framework-free code (src/app/domain). */
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "./out-tsc/spec",
+    "types": ["node"],
+    "resolveJsonModule": true
+  },
+  "include": ["src/app/domain/**/*.ts", "spec/**/*.json"]
+}

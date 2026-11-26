@@ -1,0 +1,5 @@
+[
+  { "name": "60 cm standard", "tank": { "lengthCm": 60, "widthCm": 30, "heightCm": 36 }, "volumeLiters": 64.8, "approxWaterLiters": 55.08 },
+  { "name": "small fry tank", "tank": { "lengthCm": 30, "widthCm": 20, "heightCm": 20 }, "volumeLiters": 12, "approxWaterLiters": 10.2 },
+  { "name": "zero height", "tank": { "lengthCm": 60, "widthCm": 30, "heightCm": 0 }, "volumeLiters": 0, "approxWaterLiters": 0 }
+]

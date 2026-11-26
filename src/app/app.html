@@ -1,0 +1,20 @@
+<div class="flex h-full flex-col">
+  <header class="flex items-center gap-4 border-b border-line bg-panel px-4 py-2">
+    <span class="text-lg font-semibold tracking-tight">Finventory</span>
+    <nav class="flex gap-1" aria-label="Main">
+      @for (item of nav; track item.path) {
+        <a
+          [routerLink]="item.path"
+          routerLinkActive="bg-accent/10 text-accent"
+          ariaCurrentWhenActive="page"
+          class="rounded-md px-3 py-2 text-sm font-medium text-muted hover:bg-line/60 hover:text-ink"
+          >{{ item.label }}</a
+        >
+      }
+    </nav>
+  </header>
+
+  <main class="min-h-0 flex-1 overflow-auto">
+    <router-outlet />
+  </main>
+</div>

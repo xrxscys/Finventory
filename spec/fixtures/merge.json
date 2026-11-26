@@ -1,0 +1,38 @@
+[
+  {
+    "name": "identical entries merge",
+    "a": { "species": "Guppy", "variant": "Blue Grass", "stage": "fry", "batchDate": "2026-11-20" },
+    "b": { "species": "Guppy", "variant": "Blue Grass", "stage": "fry", "batchDate": "2026-11-20" },
+    "merge": true
+  },
+  {
+    "name": "case and whitespace are ignored",
+    "a": { "species": "Guppy ", "variant": "blue  grass", "stage": "adult" },
+    "b": { "species": "guppy", "variant": "Blue Grass", "stage": "adult" },
+    "merge": true
+  },
+  {
+    "name": "empty variant equals missing variant",
+    "a": { "species": "Guppy", "variant": "", "stage": "adult" },
+    "b": { "species": "Guppy", "stage": "adult" },
+    "merge": true
+  },
+  {
+    "name": "different stage does not merge",
+    "a": { "species": "Guppy", "stage": "fry" },
+    "b": { "species": "Guppy", "stage": "juvenile" },
+    "merge": false
+  },
+  {
+    "name": "different batch date does not merge",
+    "a": { "species": "Guppy", "stage": "fry", "batchDate": "2026-11-20" },
+    "b": { "species": "Guppy", "stage": "fry", "batchDate": "2026-11-21" },
+    "merge": false
+  },
+  {
+    "name": "different variant does not merge",
+    "a": { "species": "Guppy", "variant": "Blue Grass", "stage": "adult" },
+    "b": { "species": "Guppy", "variant": "Red Mosaic", "stage": "adult" },
+    "merge": false
+  }
+]
